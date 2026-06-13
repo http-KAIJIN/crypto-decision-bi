@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" name="Default">
+    <contextParameter comment="Crypto symbol to extract" name="symbol" prompt="Symbol (BTCUSDT/ETHUSDT/...)?" promptNeeded="false" type="id_String" value="BTCUSDT"/>
+    <contextParameter comment="Output directory for raw CSVs" name="output_dir" prompt="Output directory?" promptNeeded="false" type="id_String" value="/home/Oussama/crypto-decision-bi/01_data/01_raw/binance_klines"/>
+    <contextParameter comment="Number of daily candles to fetch" name="kline_limit" prompt="Kline limit?" promptNeeded="false" type="id_String" value="365"/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="TEXT" name="REPOSITORY_CONNECTION_ID" value="" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="CHECK" name="IMPLICIT_TCONTEXTLOAD" value="false"/>
+    <elementParameter field="RADIO" name="FROM_FILE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="RADIO" name="FROM_DATABASE_FLAG_IMPLICIT_CONTEXT" value="false" show="false"/>
+    <elementParameter field="FILE" name="IMPLICIT_TCONTEXTLOAD_FILE" value="&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="OVERRIDE_ENCODING_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="OVERRIDE_ENCODING_IN_EXTRA" value="UTF-8" show="false"/>
+    <elementParameter field="TECHNICAL" name="OVERRIDE_ENCODING_IN_EXTRA:ENCODING_TYPE" value="UTF-8" show="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_CONSOLE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="ON_FILES_FLAG" value="false" show="false"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="UTF-8" show="false"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="UTF-8" show="false"/>
+    <elementParameter field="CHECK" name="ON_DATABASE_FLAG" value="false" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_WARNING" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_REALTIME_STATS" value="false" show="false"/>
+    <routinesParameter id="_U6nR4FE5EfGyupeskfvHrA" name="TalendDate"/>
+    <routinesParameter id="_U7ATcFE5EfGyupeskfvHrA" name="Numeric"/>
+    <routinesParameter id="_U7CIoFE5EfGyupeskfvHrA" name="TalendDataGenerator"/>
+    <routinesParameter id="_U7Ek4FE5EfGyupeskfvHrA" name="Mathematical"/>
+    <routinesParameter id="_U7HBIFE5EfGyupeskfvHrA" name="TalendStringUtil"/>
+    <routinesParameter id="_U7I2UFE5EfGyupeskfvHrA" name="StringHandling"/>
+    <routinesParameter id="_U7KrgFE5EfGyupeskfvHrA" name="DataOperation"/>
+    <routinesParameter id="_U7MgsFE5EfGyupeskfvHrA" name="Relational"/>
+    <routinesParameter id="_U7O88FE5EfGyupeskfvHrA" name="TalendString"/>
+  </parameters>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- COMPONENT 1: tRESTClient — GET Binance /api/v3/klines              -->
+  <!-- URL: https://api.binance.com/api/v3/klines                         -->
+  <!-- Query params: symbol=context.symbol, interval=1d, limit=365        -->
+  <!-- Output: raw JSON array → body column (String)                      -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <node componentName="tRESTClient" componentVersion="0.102" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="160" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRESTClient_1" show="false"/>
+    <elementParameter field="TEXT" name="URL" value="&quot;https://api.binance.com/api/v3/klines&quot;"/>
+    <elementParameter field="TEXT" name="PATH" value="&quot;&quot;"/>
+    <elementParameter field="CLOSED_LIST" name="METHOD" value="GET"/>
+    <elementParameter field="CLOSED_LIST" name="CONTENT_TYPE" value="application/json"/>
+    <elementParameter field="CLOSED_LIST" name="ACCEPT_TYPE" value="application/json"/>
+    <!-- Query parameters: symbol, interval, limit -->
+    <elementParameter field="TABLE" name="QUERY">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="context.symbol"/>
+      <elementValue elementRef="NAME" value="&quot;interval&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;1d&quot;"/>
+      <elementValue elementRef="NAME" value="&quot;limit&quot;"/>
+      <elementValue elementRef="VALUE" value="context.kline_limit"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="NEED_AUTH" value="false"/>
+    <elementParameter field="CHECK" name="SERVICE_LOCATOR" value="false"/>
+    <elementParameter field="CHECK" name="SERVICE_ACTIVITY_MONITOR" value="false"/>
+    <elementParameter field="CHECK" name="NEED_AUTHORIZATION" value="false"/>
+    <elementParameter field="CHECK" name="CHECK_SERVER_IDENTITY" value="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="true"/>
+    <elementParameter field="CHECK" name="LOG_MESSAGES" value="false"/>
+    <elementParameter field="CHECK" name="FOLLOW_REDIRECTS" value="true"/>
+    <!-- Response schema: single body column containing the full JSON array -->
+    <elementParameter field="SCHEMA_TYPE" name="SCHEMA_RESPONSE">
+      <elementValue elementRef="SCHEMA_TYPE" value="BUILT_IN"/>
+      <elementValue elementRef="SCHEMA" value="tRESTClient_1"/>
+    </elementParameter>
+    <metadata connector="RESPONSE" name="tRESTClient_1">
+      <column comment="Full JSON response body from Binance API" key="false" length="1000000" name="body" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="1000000" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- COMPONENT 2: tExtractJSONFields — Parse Binance klines JSON array  -->
+  <!-- Loop: $[*] — iterates each candle (each sub-array)                 -->
+  <!-- Maps: $[0]=open_time_ms, $[1]=open, ... $[8]=num_trades            -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <node componentName="tExtractJSONFields" componentVersion="0.102" offsetLabelX="0" offsetLabelY="-20" posX="352" posY="160" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tExtractJSONFields_1" show="false"/>
+    <elementParameter field="SCHEMA_TYPE" name="SCHEMA">
+      <elementValue elementRef="SCHEMA_TYPE" value="BUILT_IN"/>
+      <elementValue elementRef="SCHEMA" value="tExtractJSONFields_1"/>
+    </elementParameter>
+    <elementParameter field="CLOSED_LIST" name="READ_BY" value="JSONPATH"/>
+    <elementParameter field="CLOSED_LIST" name="JSON_PATH_VERSION" value="2_1_0"/>
+    <!-- Input column that contains the JSON body -->
+    <elementParameter field="PREV_COLUMN_LIST" name="JSONFIELD" value="body"/>
+    <!-- Loop over the outer JSON array — each element is one candle -->
+    <elementParameter field="TEXT" name="JSON_LOOP_QUERY" value="&quot;$[*]&quot;"/>
+    <!-- JSONPath mapping: positional access to array-of-arrays elements -->
+    <elementParameter field="TABLE" name="MAPPING_4_JSONPATH">
+      <elementValue elementRef="QUERY" value="&quot;$[0]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[1]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[2]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[3]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[4]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[5]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[6]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[7]&quot;"/>
+      <elementValue elementRef="QUERY" value="&quot;$[8]&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <!-- Output schema: 9 columns mapped from Binance klines array positions -->
+    <metadata connector="FLOW" name="tExtractJSONFields_1">
+      <column comment="Open timestamp (Unix ms)" key="false" length="-1" name="open_time_ms" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column comment="Open price (USDT)" key="false" length="20" name="open_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="High price (USDT)" key="false" length="20" name="high_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Low price (USDT)" key="false" length="20" name="low_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Close price (USDT)" key="false" length="20" name="close_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Base asset volume (e.g. BTC qty)" key="false" length="30" name="volume" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="Close timestamp (Unix ms)" key="false" length="-1" name="close_time_ms" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column comment="Quote asset volume (USDT)" key="false" length="30" name="quote_volume" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="Number of trades in period" key="false" length="-1" name="num_trades" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- COMPONENT 3: tMap — Add symbol column + convert open_time_ms to DT -->
+  <!-- Input row1: from tExtractJSONFields                                 -->
+  <!-- Output row2: adds symbol column, formats open_time_dt               -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <node componentName="tMap" componentVersion="2.1" offsetLabelX="0" offsetLabelY="-20" posX="672" posY="160" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tMap_1" show="false"/>
+    <elementParameter field="CHECK" name="REJECT_UNDEFINED_VALUES" value="false"/>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_MAP" value="false"/>
+    <elementParameter field="CHECK" name="OPTIMIZE_FOOTPRINT" value="true"/>
+    <elementParameter field="TEXT" name="MAP_RESERVED_KEYWORD" value="&quot;default&quot;" show="false"/>
+    <!-- tMap stores its mapping as a serialized XML table expression -->
+    <elementParameter field="TABLE" name="ENABLED_ACTIVITIES" show="false"/>
+    <elementParameter field="TEXT" name="MAPPING" value="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&lt;Map&gt;&lt;inputTables&gt;&lt;inputTable activateExpressionFilter=&quot;false&quot; expressionFilter=&quot;&quot; lookup=&quot;LOAD_ONCE&quot; matchingMode=&quot;UNIQUE_MATCH&quot; name=&quot;row1&quot; operator=&quot;NONE&quot; persistent=&quot;false&quot; reject=&quot;false&quot; rejectWithoutReject=&quot;false&quot;&gt;&lt;/inputTable&gt;&lt;/inputTables&gt;&lt;outputTables&gt;&lt;outputTable name=&quot;row2&quot; reject=&quot;false&quot; rejectWithoutReject=&quot;false&quot;&gt;&lt;mapperTableEntries&gt;&lt;mapperTableEntry expression=&quot;context.symbol&quot; name=&quot;symbol&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.open_time_ms&quot; name=&quot;open_time_ms&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;TalendDate.formatDate(&quot;yyyy-MM-dd HH:mm:ss&quot;, new java.util.Date(row1.open_time_ms))&quot; name=&quot;open_time_dt&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.open_price&quot; name=&quot;open_price&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.high_price&quot; name=&quot;high_price&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.low_price&quot; name=&quot;low_price&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.close_price&quot; name=&quot;close_price&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.volume&quot; name=&quot;volume&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.close_time_ms&quot; name=&quot;close_time_ms&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.quote_volume&quot; name=&quot;quote_volume&quot; operator=&quot;&quot;/&gt;&lt;mapperTableEntry expression=&quot;row1.num_trades&quot; name=&quot;num_trades&quot; operator=&quot;&quot;/&gt;&lt;/mapperTableEntries&gt;&lt;/outputTable&gt;&lt;/outputTables&gt;&lt;/Map&gt;" show="false"/>
+    <metadata connector="OUT1" name="row2">
+      <column comment="Crypto trading pair symbol" key="false" length="20" name="symbol" nullable="false" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Open timestamp Unix ms" key="false" length="-1" name="open_time_ms" nullable="false" pattern="" precision="-1" sourceType="" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column comment="Open time formatted YYYY-MM-DD HH:MM:SS" key="false" length="19" name="open_time_dt" nullable="false" pattern="yyyy-MM-dd HH:mm:ss" precision="-1" sourceType="" type="id_String" originalLength="19" usefulColumn="true"/>
+      <column comment="Open price USDT" key="false" length="20" name="open_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="High price USDT" key="false" length="20" name="high_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Low price USDT" key="false" length="20" name="low_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Close price USDT" key="false" length="20" name="close_price" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column comment="Base asset volume" key="false" length="30" name="volume" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="Close timestamp Unix ms" key="false" length="-1" name="close_time_ms" nullable="true" pattern="" precision="-1" sourceType="" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column comment="Quote asset volume USDT" key="false" length="30" name="quote_volume" nullable="true" pattern="" precision="-1" sourceType="" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column comment="Number of trades" key="false" length="-1" name="num_trades" nullable="true" pattern="" precision="-1" sourceType="" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- COMPONENT 4: tFileOutputDelimited — Write CSV to raw data folder   -->
+  <!-- Filename: {output_dir}/{symbol}_klines_{date}_raw.csv              -->
+  <!-- Header: yes, Separator: comma, Encoding: UTF-8                     -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <node componentName="tFileOutputDelimited" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="992" posY="160" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tFileOutputDelimited_1" show="false"/>
+    <elementParameter field="FILE" name="FILENAME" value="context.output_dir + &quot;/&quot; + context.symbol + &quot;_klines_&quot; + TalendDate.getDate(&quot;yyyyMMdd&quot;) + &quot;_raw.csv&quot;"/>
+    <elementParameter field="CHECK" name="APPEND" value="false"/>
+    <elementParameter field="TEXT" name="ROWSEPARATOR" value="&quot;\n&quot;"/>
+    <elementParameter field="TEXT" name="FIELDSEPARATOR" value="&quot;,&quot;"/>
+    <elementParameter field="CHECK" name="INCLUDE_HEADER" value="true"/>
+    <elementParameter field="TEXT" name="HEADER" value="1"/>
+    <elementParameter field="TEXT" name="FOOTER" value="0"/>
+    <elementParameter field="CHECK" name="CSV_OPTION" value="false"/>
+    <elementParameter field="TEXT" name="ESCAPE_CHAR" value="&quot;\&quot;&quot;" show="false"/>
+    <elementParameter field="TEXT" name="TEXT_ENCLOSURE" value="&quot;\&quot;&quot;" show="false"/>
+    <elementParameter field="CHECK" name="CREATE_DIRECTORY_IF_NOT_EXISTS" value="true"/>
+    <elementParameter field="ENCODING_TYPE" name="ENCODING" value="&quot;UTF-8&quot;"/>
+    <elementParameter field="TECHNICAL" name="ENCODING:ENCODING_TYPE" value="UTF-8"/>
+    <elementParameter field="CHECK" name="COMPRESS" value="false"/>
+    <elementParameter field="CHECK" name="CLOSE_OUTPUT_AFTER_EACH_ROW" value="false"/>
+    <elementParameter field="CHECK" name="DIE_ON_ERROR" value="false"/>
+    <metadata connector="FLOW" name="tFileOutputDelimited_1">
+      <column key="false" length="20" name="symbol" nullable="false" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column key="false" length="-1" name="open_time_ms" nullable="false" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column key="false" length="19" name="open_time_dt" nullable="false" type="id_String" originalLength="19" usefulColumn="true"/>
+      <column key="false" length="20" name="open_price" nullable="true" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column key="false" length="20" name="high_price" nullable="true" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column key="false" length="20" name="low_price" nullable="true" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column key="false" length="20" name="close_price" nullable="true" type="id_String" originalLength="20" usefulColumn="true"/>
+      <column key="false" length="30" name="volume" nullable="true" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column key="false" length="-1" name="close_time_ms" nullable="true" type="id_Long" originalLength="-1" usefulColumn="true"/>
+      <column key="false" length="30" name="quote_volume" nullable="true" type="id_String" originalLength="30" usefulColumn="true"/>
+      <column key="false" length="-1" name="num_trades" nullable="true" type="id_Integer" originalLength="-1" usefulColumn="true"/>
+    </metadata>
+  </node>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- CONNECTIONS — Data flow between components                          -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- tRESTClient(RESPONSE) → tExtractJSONFields -->
+  <connection connectorName="RESPONSE" label="responseBody" lineStyle="0" metaname="responseBody" outputId="" source="tRESTClient_1" target="tExtractJSONFields_1"/>
+  <!-- tExtractJSONFields(FLOW) → tMap -->
+  <connection connectorName="FLOW" label="row1" lineStyle="0" metaname="row1" outputId="" source="tExtractJSONFields_1" target="tMap_1"/>
+  <!-- tMap(OUT1) → tFileOutputDelimited -->
+  <connection connectorName="OUT1" label="row2" lineStyle="0" metaname="row2" outputId="" source="tMap_1" target="tFileOutputDelimited_1"/>
+
+</talendfile:ProcessType>

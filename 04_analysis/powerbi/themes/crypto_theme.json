@@ -1,0 +1,23 @@
+{
+  "name": "Crypto Decision BI Theme",
+  "dataColors": [
+    "#F7931A",
+    "#627EEA",
+    "#F3BA2F",
+    "#9945FF",
+    "#346AA9",
+    "#00C851",
+    "#FF4444"
+  ],
+  "background": "#1A1A2E",
+  "foreground": "#FFFFFF",
+  "tableAccent": "#F7931A",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#16213E" } } }],
+        "fontColor": [{ "color": { "solid": { "color": "#FFFFFF" } } }]
+      }
+    }
+  }
+}

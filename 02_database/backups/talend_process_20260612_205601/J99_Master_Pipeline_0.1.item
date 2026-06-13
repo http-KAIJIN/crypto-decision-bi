@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<talendfile:ProcessType xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd" defaultContext="Default" jobType="Standard">
+  <context confirmationNeeded="false" name="Default">
+    <contextParameter comment="Skip API extraction (reuse existing CSVs)" name="skip_extract" prompt="Skip extraction?" promptNeeded="false" type="id_String" value="false"/>
+  </context>
+  <parameters>
+    <elementParameter field="CLOSED_LIST" name="LOG4J_RUN_LEVEL" value="Info" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_X" value="0" show="false"/>
+    <elementParameter field="TEXT" name="SCREEN_OFFSET_Y" value="0" show="false"/>
+    <elementParameter field="CHECK" name="IMPLICITCONTEXT_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="STATANDLOG_USE_PROJECT_SETTINGS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="MULTI_THREAD_EXECATION" value="false"/>
+    <elementParameter field="CHECK" name="ON_STATCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_LOGCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="ON_METERCATCHER_FLAG" value="false"/>
+    <elementParameter field="CHECK" name="CATCH_RUNTIME_ERRORS" value="true" show="false"/>
+    <elementParameter field="CHECK" name="CATCH_USER_ERRORS" value="true" show="false"/>
+    <routinesParameter id="_U6nR4FE5EfGyupeskfvHrA" name="TalendDate"/>
+    <routinesParameter id="_U7ATcFE5EfGyupeskfvHrA" name="Numeric"/>
+    <routinesParameter id="_U7I2UFE5EfGyupeskfvHrA" name="StringHandling"/>
+    <routinesParameter id="_U7KrgFE5EfGyupeskfvHrA" name="DataOperation"/>
+    <routinesParameter id="_U7O88FE5EfGyupeskfvHrA" name="TalendString"/>
+  </parameters>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- J01a: Extract BTCUSDT klines                                        -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="80" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_BTC" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J01_Extract_Binance_Klines"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="TABLE" name="CONTEXT_PARAM">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;BTCUSDT&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J01b: Extract ETHUSDT klines -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="144" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_ETH" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J01_Extract_Binance_Klines"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="TABLE" name="CONTEXT_PARAM">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;ETHUSDT&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J01c: Extract BNBUSDT -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="208" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_BNB" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J01_Extract_Binance_Klines"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="TABLE" name="CONTEXT_PARAM">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;BNBUSDT&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J01d: Extract SOLUSDT -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="272" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_SOL" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J01_Extract_Binance_Klines"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="TABLE" name="CONTEXT_PARAM">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;SOLUSDT&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J01e: Extract XRPUSDT -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="32" posY="336" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_XRP" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J01_Extract_Binance_Klines"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="TABLE" name="CONTEXT_PARAM">
+      <elementValue elementRef="NAME" value="&quot;symbol&quot;"/>
+      <elementValue elementRef="VALUE" value="&quot;XRPUSDT&quot;"/>
+    </elementParameter>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J02: Extract Fear & Greed -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="352" posY="80" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_FG" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J02_Extract_Fear_Greed"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="false"/>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- J03: Load Staging MySQL -->
+  <node componentName="tRunJob" componentVersion="0.101" offsetLabelX="0" offsetLabelY="-20" posX="672" posY="80" sizeX="240" sizeY="32">
+    <elementParameter field="TEXT" name="UNIQUE_NAME" value="tRunJob_LoadStaging" show="false"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_PROCESS" value="J03_Load_Staging_MySQL"/>
+    <elementParameter field="CLOSED_LIST" name="PROCESS_TYPE_VERSION" value="0.1"/>
+    <elementParameter field="TEXT" name="PROCESS_TYPE_CONTEXT" value="Default"/>
+    <elementParameter field="CHECK" name="TRANSMIT_WHOLE_CONTEXT" value="true"/>
+    <elementParameter field="CHECK" name="USE_DYNAMIC_JOB" value="false"/>
+    <elementParameter field="CHECK" name="RUN_IN_SEPARATEVM" value="false"/>
+    <elementParameter field="CHECK" name="PRINT_STATS" value="true"/>
+    <elementParameter field="CHECK" name="DIE_ON_CHILD_ERROR" value="true"/>
+  </node>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- ORCHESTRATION CONNECTIONS                                           -->
+  <!-- Extraction runs first (BTC → ETH → BNB → SOL → XRP → FG)         -->
+  <!-- Then staging load after all extractions complete                   -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <!-- Sequential extraction: BTC → ETH → BNB → SOL → XRP -->
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_BTC" target="tRunJob_ETH"/>
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_ETH" target="tRunJob_BNB"/>
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_BNB" target="tRunJob_SOL"/>
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_SOL" target="tRunJob_XRP"/>
+  <!-- Fear & Greed runs after XRP -->
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_XRP" target="tRunJob_FG"/>
+  <!-- Staging load after all extractions complete -->
+  <connection connectorName="SUBJOB_OK" label="" lineStyle="1" metaname="" outputId="" source="tRunJob_FG" target="tRunJob_LoadStaging"/>
+
+</talendfile:ProcessType>

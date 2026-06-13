@@ -1,0 +1,154 @@
+==============================================================================
+ DATABASE: crypto_dw
+ SCHEMA  : Star Schema (Data Warehouse)
+ ENGINE  : MySQL 8.0+
+ PROJECT : Analyse Décisionnelle du Marché des Cryptomonnaies
+==============================================================================
+
+ LEGEND:
+   PK = Primary Key      FK = Foreign Key
+   NN = NOT NULL         UQ = UNIQUE
+   ══ = one-to-many relationship (1 side at dimension, N side at fact)
+
+
+──────────────────────────────────────────────────────────────────────────────
+ LAYER 1 — STAGING TABLES (no FK constraints, raw data landing zone)
+──────────────────────────────────────────────────────────────────────────────
+
+ ┌──────────────────────────┐  ┌──────────────────────────┐  ┌────────────────────────────┐
+ │      stg_ohlcv           │  │    stg_fear_greed        │  │      stg_ticker_24h        │
+ │──────────────────────────│  │──────────────────────────│  │────────────────────────────│
+ │ PK  id             INT   │  │ PK  id             INT   │  │ PK  id               INT  │
+ │ NN  symbol         VC20  │  │ NN  fg_date        DATE  │  │ NN  symbol           VC20 │
+ │ NN  open_time_ms   BINT  │  │ NN  fg_value       TINT  │  │ NN  price_change     DEC  │
+ │ NN  open_time_dt   DTM   │  │ NN  fg_classif.    VC50  │  │ NN  price_change_pct DEC  │
+ │ NN  open_price     DEC   │  │     loaded_at      TSP   │  │ NN  weighted_avg_prc DEC  │
+ │ NN  high_price     DEC   │  └──────────────────────────┘  │ NN  last_price       DEC  │
+ │ NN  low_price      DEC   │                                 │ NN  volume           DEC  │
+ │ NN  close_price    DEC   │                                 │ NN  quote_volume     DEC  │
+ │ NN  volume         DEC   │                                 │ NN  open_price       DEC  │
+ │ NN  close_time_ms  BINT  │                                 │ NN  high_price       DEC  │
+ │ NN  quote_volume   DEC   │                                 │ NN  low_price        DEC  │
+ │ NN  num_trades     INT   │                                 │ NN  num_trades       INT  │
+ │     loaded_at      TSP   │                                 │ NN  snapshot_dt      DTM  │
+ └──────────────────────────┘                                 │     loaded_at        TSP  │
+                                                              └────────────────────────────┘
+
+
+──────────────────────────────────────────────────────────────────────────────
+ LAYER 2 — STAR SCHEMA (Dimensions + Facts)
+──────────────────────────────────────────────────────────────────────────────
+
+
+                         ┌───────────────────────────┐
+                         │         dim_date           │
+                         │───────────────────────────│
+                         │ PK  date_id    INT (YMMDD) │  ← Natural key: 20240115
+                         │ UQ  full_date  DATE        │
+                         │     year       SMINT       │
+                         │     quarter    TINT        │
+                         │     month      TINT        │
+                         │     month_name VC15        │
+                         │     week_of_yr TINT        │
+                         │     day_of_mth TINT        │
+                         │     day_of_wk  TINT        │
+                         │     day_name   VC15        │
+                         │     is_weekend BOOL        │
+                         └─────────────┬─────────────┘
+                                       │  1
+                    ┌──────────────────┼──────────────────┐
+                    │                  │                  │
+                    │ N                │ N                │ N
+          ┌─────────┴──────────┐       │       ┌──────────┴───────────┐
+          │     fact_price     │       │       │  fact_market_overview │
+          │────────────────────│       │       │───────────────────────│
+          │ PK price_id  INT   │       │       │ PK overview_id INT   │
+          │ FK symbol_id INT ──┼───┐   │       │ FK date_id     INT ──┼── → dim_date
+          │ FK date_id   INT ──┼───┼───┘       │ FK sentiment_id TINT─┼──┐
+          │ NN open_price DEC  │   │           │    fear_greed_score  │  │
+          │ NN high_price DEC  │   │           │    total_volume_usdt │  │
+          │ NN low_price  DEC  │   │           │    btc_volume_usdt   │  │
+          │ NN close_prce DEC  │   │           │    btc_dominance_pct │  │
+          │ NN volume     DEC  │   │           └─────────────────────┘  │
+          │ NN quote_vol  DEC  │   │                                    │ 1
+          │ NN num_trades INT  │   │                          ┌─────────┴──────────┐
+          └────────────────────┘   │                          │   dim_sentiment    │
+                                   │                          │────────────────────│
+          ┌─────────────────────┐  │                          │ PK sentiment_id TIN│
+          │   fact_volatility   │  │                          │ UQ classification  │
+          │─────────────────────│  │                          │    score_min  TINT │
+          │ PK vol_id     INT   │  │                          │    score_max  TINT │
+          │ FK symbol_id  INT ──┼──┤                          │    description VC  │
+          │ FK date_id    INT ──┼──┼── → dim_date             │    signal_color VC │
+          │    daily_rtn% DEC   │  │                          └────────────────────┘
+          │    daily_rng% DEC   │  │
+          │    atr_14     DEC   │  │
+          │    volat_7d   DEC   │  │
+          │    volat_30d  DEC   │  │
+          │    is_bullish BOOL  │  │
+          └─────────────────────┘  │
+                                   │ 1
+                          ┌────────┴────────────┐
+                          │     dim_symbol       │
+                          │─────────────────────│
+                          │ PK symbol_id   INT  │
+                          │ UQ symbol      VC20 │
+                          │    base_asset  VC10 │
+                          │    quote_asset VC10 │
+                          │    asset_name  VC50 │
+                          │    asset_categ VC30 │
+                          │    is_active   BOOL │
+                          └─────────────────────┘
+
+
+──────────────────────────────────────────────────────────────────────────────
+ RELATIONSHIPS SUMMARY
+──────────────────────────────────────────────────────────────────────────────
+
+ dim_symbol      (1) ══════════ (N) fact_price           ON symbol_id
+ dim_symbol      (1) ══════════ (N) fact_volatility      ON symbol_id
+ dim_date        (1) ══════════ (N) fact_price           ON date_id
+ dim_date        (1) ══════════ (N) fact_volatility      ON date_id
+ dim_date        (1) ══════════ (N) fact_market_overview ON date_id
+ dim_sentiment   (1) ══════════ (N) fact_market_overview ON sentiment_id
+
+
+──────────────────────────────────────────────────────────────────────────────
+ ANALYTICAL VIEWS
+──────────────────────────────────────────────────────────────────────────────
+
+ vw_daily_returns           → fact_price + fact_volatility + dim_symbol + dim_date
+ vw_volatility_ranking      → fact_volatility + dim_symbol  (aggregated, ranked)
+ vw_market_sentiment_impact → fact_market_overview + dim_sentiment + fact_volatility
+
+
+──────────────────────────────────────────────────────────────────────────────
+ TABLE ROW COUNT ESTIMATES (after full data load)
+──────────────────────────────────────────────────────────────────────────────
+
+ dim_date              ~2191  rows  (6 years: 2022-01-01 → 2027-12-31)
+ dim_symbol                5  rows  (5 crypto pairs)
+ dim_sentiment             5  rows  (5 sentiment classes)
+ stg_ohlcv            ~1825  rows  (5 symbols × 365 days)
+ stg_fear_greed          ~365  rows  (1 year of sentiment)
+ stg_ticker_24h            ~5  rows  (1 snapshot per symbol)
+ fact_price            ~1825  rows  (5 symbols × 365 days)
+ fact_volatility       ~1825  rows  (5 symbols × 365 days)
+ fact_market_overview    ~365  rows  (1 per day)
+
+ TOTAL (approx)        ~8615  rows  — manageable, no partitioning needed
+
+
+──────────────────────────────────────────────────────────────────────────────
+ HOW TO GENERATE GRAPHICAL ERD IN MYSQL WORKBENCH
+──────────────────────────────────────────────────────────────────────────────
+
+ 1. Run all DDL scripts (00 → 05) in MySQL Workbench
+ 2. Menu: Database → Reverse Engineer...
+ 3. Connect to your local MySQL instance
+ 4. Select database: crypto_dw
+ 5. Check: "Import MySQL Table Objects"
+ 6. Click Execute → MySQL Workbench generates the graphical ERD
+ 7. Arrange tables in star schema layout
+ 8. File → Export → Export as PNG for the report
+ 9. Save as: 07_screenshots/database_schema/erd_crypto_dw.png
